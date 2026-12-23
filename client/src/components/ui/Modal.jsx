@@ -33,6 +33,9 @@ export function Modal({
       // effect is alive, so no test can observe it missing.
       /* v8 ignore next */
       if (!node) return;
+      // An autoFocus field, or a quick click or Tab, got here first: moving
+      // focus now would send what is being typed to the wrong field.
+      if (node.contains(document.activeElement)) return;
       const focusables = node.querySelectorAll(FOCUSABLE);
       (focusables[1] ?? focusables[0] ?? node).focus();
     }, 60);

@@ -84,6 +84,21 @@ describe("Modal", () => {
     );
   });
 
+  it("leaves focus alone when it is already inside the dialog", async () => {
+    render(
+      <Modal open onClose={vi.fn()} title="Edit">
+        <input placeholder="First" />
+        <input placeholder="Second" />
+      </Modal>,
+    );
+    const second = screen.getByPlaceholderText("Second");
+    second.focus();
+
+    // Well past the 60 ms the dialog waits before moving focus itself.
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(second).toHaveFocus();
+  });
+
   it("locks body scroll while open and restores it on close", async () => {
     const { rerender } = renderModal();
     expect(document.body.style.overflow).toBe("hidden");
