@@ -40,7 +40,7 @@
 </div>
 
 <div align='center'>
-  A modern full-stack task manager built with Django REST Framework and React 19. Dark Linear-inspired UI with staggered motion, task priorities and due dates with overdue highlighting, debounced server-side search and filters, drag-and-drop ordering persisted server-side, switchable grid and list views, and a stats dashboard tracking totals, overdue and completion rate. Gated by pytest and Vitest suites at 95% coverage.
+  A modern full-stack task manager built with Django REST Framework and React 19. Dark Linear-inspired UI with staggered motion, task priorities and due dates with overdue highlighting, debounced server-side search and filters, drag-and-drop ordering persisted server-side, switchable grid and list views, and a stats dashboard tracking totals, overdue and completion rate. Gated by pytest and Vitest suites at 100% coverage.
 
 [Demo][demo-link] · [Report issue](/issues) · [Suggest something](/issues)
 
@@ -76,14 +76,14 @@
 - [x] Custom accessible UI kit: dropdown select, calendar date picker, modal with focus trap
 - [x] Server-side pagination with load-more
 - [x] Auto-generated API documentation with drf-spectacular (OpenAPI 3 / Swagger UI)
-- [x] Backend test suite (pytest, 99% coverage) and frontend suite (Vitest + Testing Library, 218 tests) with enforced 95% coverage gates
+- [x] Backend test suite (pytest) and frontend suite (Vitest + Testing Library) with enforced 100% coverage gates
 - [x] CI pipeline with GitHub Actions: lint, tests, coverage reports, and production build
 - [x] Static files served with WhiteNoise; database flexibility via dj-database-url (SQLite or PostgreSQL)
 
 ## Tech Stack
 
 - [Python](https://www.python.org/)
-- [Django 5.2](https://www.djangoproject.com/)
+- [Django 6.1](https://www.djangoproject.com/)
 - [Django REST Framework](https://www.django-rest-framework.org/)
 - [django-filter](https://django-filter.readthedocs.io/en/stable/)
 - [drf-spectacular](https://drf-spectacular.readthedocs.io/en/latest/)
@@ -107,8 +107,8 @@
 
 ### Prerequisites
 
-- Python 3.10+
-- Node.js 20.19+ (22 LTS recommended)
+- Python 3.12+ (CI and the deploy run on 3.14)
+- Node.js 24.15+ (22.22.2+ and 26+ also work)
 - npm
 - pip
 
@@ -172,7 +172,7 @@ cd client
 npm run build
 ```
 
-Other useful commands (both test suites enforce a **95% coverage gate** and are run by CI on every push and pull request):
+Other useful commands (both test suites enforce a **100% coverage gate** and are run by CI on every push and pull request):
 
 | Command                               | Where    | Action                                       |
 | :------------------------------------ | :------- | :------------------------------------------- |
